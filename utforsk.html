@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Utforsk hotellet · River Station Drammen</title>
+  <link rel="icon" type="image/svg+xml" href="Bilder/ikon/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="Bilder/ikon/favicon-32.png?v=3">
+  <link rel="apple-touch-icon" href="Bilder/ikon/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sider.css">
+</head>
+<body class="underside">
+
+  <!-- glassmeny øverst (samme som på forsiden) -->
+  <nav id="meny">
+    <a class="logo" href="index.html">
+      River Station
+      <span>Quality Hotel · Drammen</span>
+    </a>
+
+    <ul id="lenker">
+      <li><a href="index.html">Hjem</a></li>
+      <li><a href="utforsk.html" class="aktiv">Utforsk</a></li>
+      <li><a href="beliggenhet.html">Beliggenhet</a></li>
+      <li><a href="tilbud.html">Tilbud</a></li>
+      <li><a href="om-oss.html">Om oss</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+      <li class="bareMobil"><a href="index.html#etasjer" class="bestill">Bestill rom</a></li>
+    </ul>
+
+    <a href="index.html#etasjer" class="bestill bareStor">Bestill rom</a>
+
+    <button id="menyKnapp" aria-label="Meny">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- bakgrunnsbildet (zoomer sakte) -->
+  <div id="bakgrunn" style="background-image: url('Bilder/hotell/hotell-slutt.jpg')"></div>
+
+  <main id="side">
+    <p class="sideLiten anim">Interaktiv opplevelse</p>
+    <h1 class="sideTittel anim">Utforsk hotellet</h1>
+    <p class="sideIngress anim">Fly rundt bygget, velg en etasje og gå inn i rommene – akkurat som om du var der.</p>
+    <div class="sideKort">
+      <div class="infoKort anim"><span class="ikon">1</span><h3>Trykk på hotellet</h3><p>Kameraet flyr opp og viser hele tårnet ovenfra.</p></div>
+      <div class="infoKort anim"><span class="ikon">2</span><h3>Velg en etasje</h3><p>Pek eller trykk på en etasje for å se romtypen og prisen. Trykk igjen for å fly inn.</p></div>
+      <div class="infoKort anim"><span class="ikon">3</span><h3>Gå rundt i rommet</h3><p>Bruk pilene ‹ › for å gå fra rom til rom.</p></div>
+    </div>
+    <a class="sideKnapp anim" href="index.html#start">Start opplevelsen →</a>
+  </main>
+
+  <footer id="bunn">
+    <div class="bunnKolonner">
+      <div class="bunnKol">
+        <p class="bunnLogo">River Station</p>
+        <p class="bunnLiten">Quality Hotel · Drammen</p>
+        <p class="bunnTekst">Drammens høyeste bygg – rett ved elva og togstasjonen.</p>
+      </div>
+      <div class="bunnKol">
+        <h4>Kontakt</h4>
+        <p>Dr. Hansteins gate 7<br>3044 Drammen</p>
+        <p><a href="tel:+4731911900">+47 31 91 19 00</a></p>
+      </div>
+      <div class="bunnKol">
+        <h4>Åpningstider</h4>
+        <p>Resepsjon: døgnåpen</p>
+        <p>Innsjekk: fra kl. 15:00</p>
+        <p>Utsjekk: innen kl. 12:00</p>
+      </div>
+      <div class="bunnKol">
+        <h4>Snarveier</h4>
+        <p><a href="utforsk.html">Utforsk</a></p>
+        <p><a href="beliggenhet.html">Beliggenhet</a></p>
+        <p><a href="tilbud.html">Tilbud</a></p>
+        <p><a href="bord.html">Bestill bord</a></p>
+        <p><a href="kontakt.html">Kontakt</a></p>
+      </div>
+    </div>
+    <div class="bunnLinje">
+      <span>© 2026 Quality Hotel River Station</span>
+      <span>En del av Strawberry</span>
+    </div>
+    <p class="demoLinje">Studentprosjekt / portefølje – dette er ikke hotellets offisielle nettside, og ingen bestillinger sendes.
+    Foto: Strawberry / Quality Hotel River Station. Videoene er laget med KI.</p>
+  </footer>
+
+  <script src="sider.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bestill bord · River Station Drammen</title>
+  <link rel="icon" type="image/svg+xml" href="Bilder/ikon/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="Bilder/ikon/favicon-32.png?v=3">
+  <link rel="apple-touch-icon" href="Bilder/ikon/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sider.css">
+</head>
+<body class="underside">
+
+  <!-- glassmeny øverst (samme som på forsiden) -->
+  <nav id="meny">
+    <a class="logo" href="index.html">
+      River Station
+      <span>Quality Hotel · Drammen</span>
+    </a>
+
+    <ul id="lenker">
+      <li><a href="index.html">Hjem</a></li>
+      <li><a href="utforsk.html">Utforsk</a></li>
+      <li><a href="beliggenhet.html">Beliggenhet</a></li>
+      <li><a href="tilbud.html">Tilbud</a></li>
+      <li><a href="om-oss.html">Om oss</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+      <li class="bareMobil"><a href="index.html#etasjer" class="bestill">Bestill rom</a></li>
+    </ul>
+
+    <a href="index.html#etasjer" class="bestill bareStor">Bestill rom</a>
+
+    <button id="menyKnapp" aria-label="Meny">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- bakgrunnsbildet (zoomer sakte) -->
+  <div id="bakgrunn" style="background-image: url('Bilder/etasje1/social.jpg')"></div>
+
+  <main id="side">
+    <p class="sideLiten anim">The Social Bar & Bistro</p>
+    <h1 class="sideTittel anim">Bestill bord</h1>
+    <p class="sideIngress anim">Velg dag, tid og antall gjester – så holder vi av et bord til deg.</p>
+    <div class="bestillOppsett">
+      <form id="bestillSkjema" class="glassBoks anim" novalidate>
+        <div class="feltRad">
+          <label>Dato
+            <input type="date" id="feltDato" required>
+          </label>
+          <label>Tid
+            <select id="feltTid" required></select>
+          </label>
+          <label>Gjester
+            <select id="feltGjester"></select>
+          </label>
+        </div>
+        <div class="feltRad">
+          <label>Fullt navn
+            <input type="text" id="feltNavn" placeholder="Ola Nordmann" required>
+          </label>
+        </div>
+        <div class="feltRad">
+          <label>E-post
+            <input type="email" id="feltEpost" placeholder="ola@eksempel.no" required>
+          </label>
+          <label>Telefon
+            <input type="tel" id="feltTlf" placeholder="+47 000 00 000" required>
+          </label>
+        </div>
+        <label>Allergier eller ønsker (valgfritt)
+          <textarea id="feltOnsker" rows="3" placeholder="F.eks. glutenfritt, barnestol, vindusbord …"></textarea>
+        </label>
+        <label class="avkrysning">
+          <input type="checkbox" id="feltHotellgjest"> Jeg bor på hotellet
+        </label>
+        <p id="skjemaFeil" class="skjemaFeil"></p>
+        <button type="submit" class="sideKnapp">Bestill bord →</button>
+      </form>
+
+      <aside id="oppsummering" class="glassBoks anim">
+        <img id="sumBilde" src="Bilder/etasje1/social.jpg" alt="The Social Bar &amp; Bistro">
+        <div class="sumTekst">
+          <p class="sideLiten">1. etasje</p>
+          <h3>The Social Bar &amp; Bistro</h3>
+          <ul>
+            <li><span>Dato</span><span id="sumDato">–</span></li>
+            <li><span>Tid</span><span id="sumTid">–</span></li>
+            <li><span>Gjester</span><span id="sumGjester">2</span></li>
+            <li><span>Hotellgjest</span><span id="sumHotell">Nei</span></li>
+          </ul>
+          <div class="sumTotal">
+            <span>Middag</span>
+            <strong>fra 295 kr</strong>
+          </div>
+          <p class="prisMerk">Per person. Du betaler i restauranten.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div id="bekreftelse" class="glassBoks">
+      <div class="hake">✓</div>
+      <h2>Takk, <span id="bekNavn"></span>!</h2>
+      <p>Bordet ditt i The Social er holdt av <strong id="bekNar"></strong>.</p>
+      <p class="bekNr">Referanse: <strong id="bekRef"></strong></p>
+      <p class="demoMerk">Dette er en demo av nettsiden – ingen ekte bestilling er sendt, og opplysningene lagres ikke.
+      For en ekte bordbestilling, gå til <a href="https://www.strawberryhotels.com/hotels/norway/drammen/quality-hotel-river-station/" target="_blank">hotellets nettside</a>.</p>
+      <a class="sideKnapp" href="index.html">Tilbake til hotellet →</a>
+    </div>
+  </main>
+
+  <footer id="bunn">
+    <div class="bunnKolonner">
+      <div class="bunnKol">
+        <p class="bunnLogo">River Station</p>
+        <p class="bunnLiten">Quality Hotel · Drammen</p>
+        <p class="bunnTekst">Drammens høyeste bygg – rett ved elva og togstasjonen.</p>
+      </div>
+      <div class="bunnKol">
+        <h4>Kontakt</h4>
+        <p>Dr. Hansteins gate 7<br>3044 Drammen</p>
+        <p><a href="tel:+4731911900">+47 31 91 19 00</a></p>
+      </div>
+      <div class="bunnKol">
+        <h4>Åpningstider</h4>
+        <p>Resepsjon: døgnåpen</p>
+        <p>Innsjekk: fra kl. 15:00</p>
+        <p>Utsjekk: innen kl. 12:00</p>
+      </div>
+      <div class="bunnKol">
+        <h4>Snarveier</h4>
+        <p><a href="utforsk.html">Utforsk</a></p>
+        <p><a href="beliggenhet.html">Beliggenhet</a></p>
+        <p><a href="tilbud.html">Tilbud</a></p>
+        <p><a href="bord.html">Bestill bord</a></p>
+        <p><a href="kontakt.html">Kontakt</a></p>
+      </div>
+    </div>
+    <div class="bunnLinje">
+      <span>© 2026 Quality Hotel River Station</span>
+      <span>En del av Strawberry</span>
+    </div>
+    <p class="demoLinje">Studentprosjekt / portefølje – dette er ikke hotellets offisielle nettside, og ingen bestillinger sendes.
+    Foto: Strawberry / Quality Hotel River Station. Videoene er laget med KI.</p>
+  </footer>
+
+  <script src="sider.js"></script>
+  <script src="bord.js"></script>
+</body>
+</html>

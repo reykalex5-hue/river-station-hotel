@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>River Station · Hotell ved elva i Drammen</title>
+  <link rel="icon" type="image/svg+xml" href="Bilder/ikon/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="Bilder/ikon/favicon-32.png?v=3">
+  <link rel="apple-touch-icon" href="Bilder/ikon/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- lasteskjerm: vises til bildene og den første videoen er klare -->
+  <div id="laster">
+    <svg class="lasterTaarn" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="lasterTre" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f2a65a"/>
+          <stop offset="1" stop-color="#b8571f"/>
+        </linearGradient>
+        <clipPath id="lasterFyll"><rect id="lasterNivaa" x="0" y="48" width="64" height="0"/></clipPath>
+      </defs>
+      <path d="M19 18 L45 11 L45 48 L19 48 Z" fill="none" stroke="rgba(242,179,107,0.35)" stroke-width="1"/>
+      <path d="M19 18 L45 11 L45 48 L19 48 Z" fill="url(#lasterTre)" clip-path="url(#lasterFyll)"/>
+      <rect x="8" y="50" width="48" height="3" rx="1.5" fill="#f2b36b" opacity="0.45"/>
+    </svg>
+    <p class="lasterNavn">River Station</p>
+    <p class="lasterTekst">Laster inn opplevelsen <span id="lasterProsent">0 %</span></p>
+  </div>
+
+  <!-- glassmeny øverst -->
+  <nav id="meny">
+    <a class="logo" href="index.html">
+      River Station
+      <span>Quality Hotel · Drammen</span>
+    </a>
+
+    <ul id="lenker">
+      <li><a href="index.html" class="aktiv">Hjem</a></li>
+      <li><a href="utforsk.html">Utforsk</a></li>
+      <li><a href="beliggenhet.html">Beliggenhet</a></li>
+      <li><a href="tilbud.html">Tilbud</a></li>
+      <li><a href="om-oss.html">Om oss</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+      <li class="bareMobil"><a href="index.html#etasjer" class="bestill">Bestill rom</a></li>
+    </ul>
+
+    <a href="index.html#etasjer" class="bestill bareStor">Bestill rom</a>
+
+    <!-- knapp som åpner menyen på mobil -->
+    <button id="menyKnapp" aria-label="Meny">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div id="kamera">
+    <div id="scene">
+      <!-- bunnbildet (blir grått når vi peker på en bygning) -->
+      <img id="grunn" src="Bilder/hotell.jpg" alt="Quality Hotel River Station">
+
+      <!-- samme bilde i farger, klippet til hver bygning -->
+      <img id="fargeHotell" class="farge" src="Bilder/hotell.jpg" alt="">
+      <img id="fargeGraa" class="farge" src="Bilder/hotell.jpg" alt="">
+
+    </div>
+
+    <!-- usynlige områder som oppdager musen (zoomer ikke, så de står stille) -->
+    <svg id="omrader" viewBox="0 0 1672 941">
+      <polygon id="omradeHotell"></polygon>
+      <polygon id="omradeGraa"></polygon>
+    </svg>
+  </div>
+
+  <!-- infokort nede til venstre -->
+  <div id="tittel">
+    <p id="type">Quality Hotel River Station</p>
+    <h1 id="navn">Drammen</h1>
+    <p id="sted"></p>
+    <ul id="fakta"></ul>
+  </div>
+
+  <!-- video som spilles når vi trykker på hotellet -->
+  <div id="videoLag">
+    <video id="video" src="Bilder/hotell-video.mp4" muted playsinline preload="auto"></video>
+
+    <!-- siste bilde i god kvalitet, tones inn over videoen når den er ferdig -->
+    <img id="sluttbilde" src="Bilder/hotell-slutt.jpg" alt="">
+
+    <!-- usynlige etasjer over bildet (samme størrelse som bildet) -->
+    <svg id="etasjer" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- skjuler lyset der det grå bygget står foran hotellet -->
+        <mask id="skjulGraa">
+          <rect x="0" y="0" width="1672" height="941" fill="white"></rect>
+          <polygon id="graaMaske" fill="black"></polygon>
+        </mask>
+      </defs>
+      <g id="etasjeGruppe" mask="url(#skjulGraa)"></g>
+      <!-- det grå bygget og parkeringen (ligger over etasjene) -->
+      <g id="andreGruppe"></g>
+    </svg>
+
+    <!-- liten boks med info om rommet, følger musen -->
+    <div id="romInfo">
+      <img id="romBilde" src="" alt="">
+      <p id="romEtasje"></p>
+      <h3 id="romNavn"></h3>
+      <p id="romTekst"></p>
+      <ul id="romFakta"></ul>
+    </div>
+
+    <button id="tilbake">← Tilbake</button>
+
+    <!-- glasskort med info om konferansebygget (vises når videoen til det grå bygget er ferdig) -->
+    <div id="graaKort">
+      <p class="kortType">Konferanse · Elvebredden</p>
+      <h2 class="kortNavn">Konferansebygget</h2>
+      <p class="kortTekst">Storsal med 5 meter takhøyde, som kan deles i to. I tillegg møterom for små og store grupper.</p>
+      <ul class="kortFakta">
+        <li><span>Storsal</span><span>347 m²</span></li>
+        <li><span>Plass til</span><span>400 sittende / 500 stående</span></li>
+        <li><span>Møterom</span><span>Små og store, med teknikk</span></li>
+        <li><span>Dagpakke</span><span>Lunsj, frukt, kaffe, softis og popcorn</span></li>
+      </ul>
+      <div class="kortPris">
+        <span>Møterom</span>
+        <strong>fra 970 kr / time</strong>
+      </div>
+      <a class="kortKnapp" href="https://www.strawberryhotels.com/conferences-meetings/norway/drammen/quality-hotel-river-station" target="_blank">Se mer →</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
